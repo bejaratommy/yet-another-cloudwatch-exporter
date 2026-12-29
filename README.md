@@ -304,7 +304,7 @@ set `BASE_IMAGE` to a distroless static image. For example, on Linux amd64:
 ```shell
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o .build/linux-amd64/yace ./cmd/yace
 docker build --build-arg BASE_IMAGE=gcr.io/distroless/static-debian12:nonroot -t yace:distroless .
-docker run --rm yace:distroless --version
+docker run --rm yace:distroless verify-config --config.file=/etc/yace/config.yml
 ```
 
 The image still runs as `nobody` and reads `/etc/yace/config.yml` by default.
