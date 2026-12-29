@@ -296,6 +296,19 @@ predict_linear(aws_es_free_storage_space_minimum[2d], 86400 * 7) + on (name) gro
 ((increase(yace_cloudwatch_requests_total[10m]) * 6 * 24 * 32) - 100000) / 1000 * 0.01
 ```
 
+## Build a distroless image
+
+The default image uses BusyBox. To build a local image without a shell,
+set `BASE_IMAGE` to a distroless static image. For example, on Linux amd64:
+
+```shell
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o .build/linux-amd64/yace ./cmd/yace
+docker build --build-arg BASE_IMAGE=gcr.io/distroless/static-debian12:nonroot -t yace:distroless .
+docker run --rm yace:distroless --version
+```
+
+The image still runs as `nobody` and reads `/etc/yace/config.yml` by default.
+
 ## Override AWS endpoint urls
 to support local testing all AWS urls can be overridden with by setting an environment variable `AWS_ENDPOINT_URL`
 ```shell
