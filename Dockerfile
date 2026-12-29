@@ -1,6 +1,7 @@
 ARG ARCH="amd64"
 ARG OS="linux"
-FROM quay.io/prometheus/busybox-${OS}-${ARCH}:latest
+ARG BASE_IMAGE="quay.io/prometheus/busybox-${OS}-${ARCH}:latest"
+FROM ${BASE_IMAGE}
 LABEL maintainer="The Prometheus Authors <prometheus-developers@googlegroups.com>"
 
 ARG ARCH="amd64"

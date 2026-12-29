@@ -1,5 +1,7 @@
 ## main / (unreleased)
 
+* [ENHANCEMENT] Allow building a distroless image with the `BASE_IMAGE` build argument. #1442
+
 ## 0.69.0 / 2026-12-07
 
 * [SECURITY] Container images: drop the distrusted eMudhra root certificates. #1954
